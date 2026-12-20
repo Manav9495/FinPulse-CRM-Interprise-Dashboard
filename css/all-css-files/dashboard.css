@@ -1,0 +1,33 @@
+/* MP-OWNER-MARKER:6e78a41e3bb9b320 :: Owner: Manav Tyagi (Manav Portfolio) · Domain: manavportfolio.in · Contact: contact@manavportfolio.in · Personal property, education and inspiration viewing only; reuse requires prior written permission. Do not remove this marker. */
+/* dashboard.css — page-specific layout only (Rulebook §5.1: shared primitives live in common.css) */
+.chart-box{position:relative;height:250px}
+.chart-box.donut{height:210px}
+.ins-app-row{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #f3efff;padding:15px 18px;cursor:pointer}
+.doc-preview .doc-title-h{font-size:10.5px;padding-right:64px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ins-app-row:hover{background:#fdfbff}
+.ins-app-row.selected{background:#faf5ff;box-shadow:inset 3px 0 0 var(--primary)}
+.ins-app-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ins-app-id{color:var(--primary);font-weight:800;font-family:var(--font-mono);font-size:12.5px}
+.doc-tile{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#fff;cursor:pointer;text-align:left;padding:0;width:100%}
+.doc-tile:hover{border-color:var(--primary-3);box-shadow:var(--shadow)}
+.doc-preview{height:118px;padding:14px;position:relative;overflow:hidden}
+.doc-preview.pan{background:linear-gradient(150deg,#fdf4ff,#fae8ff 55%,#f3e8ff);color:#6d28d9}
+.doc-preview.aadhaar{background:linear-gradient(150deg,#fff7ed,#ffedd5 60%,#fef3c7);color:#92400e}
+.doc-preview.bank{background:linear-gradient(150deg,#ffffff,#f8fafc);color:#334155}
+.doc-lines{margin-top:10px;display:grid;gap:5px}
+.doc-lines i{display:block;height:6px;border-radius:3px;background:currentColor;opacity:.28}
+.doc-meta{padding:9px 12px;border-top:1px solid #f5f0ff;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.doc-badge{position:absolute;top:9px;right:9px;font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.12);color:var(--primary)}
+.doc-badge.green{color:var(--green)}
+.big-doc{border:1px solid var(--border);border-radius:13px;padding:22px;min-height:250px}
+.qr{width:64px;height:64px;border:2px solid #241332;border-radius:8px;background:
+  repeating-conic-gradient(#241332 0 25%,#fff 0 50%) 0 0/14px 14px;opacity:.85}
+.kyc-list-item{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #f5f0ff;padding:14px 16px;cursor:pointer}
+.kyc-list-item:hover{background:#fdfbff}
+.kyc-list-item.selected{background:#faf5ff;box-shadow:inset 3px 0 0 var(--primary)}
+.filter-pills{display:flex;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid var(--border);border-radius:99px;padding:5px;box-shadow:var(--shadow)}
+.filter-pills .chip{border:0;background:transparent}
+.filter-pills .chip.active{background:var(--primary);color:#fff}
+.filter-pills .cnt{font-size:10.5px;background:rgba(255,255,255,.28);border-radius:99px;padding:1px 7px;margin-left:5px}
+.filter-pills .chip:not(.active) .cnt{background:var(--surface-3);color:var(--primary)}
+@media(max-width:575.98px){.filter-pills{border-radius:16px}}

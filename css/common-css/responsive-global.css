@@ -1,0 +1,37 @@
+/* MP-OWNER-MARKER:6e78a41e3bb9b320 :: Owner: Manav Tyagi (Manav Portfolio) · Domain: manavportfolio.in · Contact: contact@manavportfolio.in · Personal property, education and inspiration viewing only; reuse requires prior written permission. Do not remove this marker. */
+/* responsive-global.css — Rulebook breakpoints: 991.98 / 767.98 / 575.98 */
+@media (max-width:1280px){
+  .product-grid{grid-template-columns:repeat(2,1fr)}
+  .grid-stats{grid-template-columns:repeat(2,1fr)}
+  .two-col,.two-col-kyc{grid-template-columns:1fr}
+}
+@media (max-width:991.98px){
+  .sidebar{transform:translateX(-105%);box-shadow:var(--shadow-lg)}
+  .sidebar.open{transform:none}
+  .main-col{margin-left:0}
+  .menu-btn{display:grid}
+  .scrim{display:block;position:fixed;inset:0;background:rgba(36,19,51,.4);z-index:55;opacity:0;pointer-events:none;transition:opacity .25s}
+  .scrim.show{opacity:1;pointer-events:auto}
+  .content{padding:20px 16px 50px}
+  .user-chip .u-meta{display:none}
+}
+@media (max-width:767.98px){
+  .grid-stats,.grid-stats.cols3{grid-template-columns:1fr 1fr}
+  .product-grid{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .choice-grid{grid-template-columns:repeat(3,1fr)}
+  .filter-bar .grow{min-width:100%}
+  h1{font-size:22px}
+  .global-search{max-width:none}
+  .btn-switch{display:none}
+}
+@media (max-width:575.98px){
+  .grid-stats,.grid-stats.cols3{grid-template-columns:1fr}
+  .choice-grid{grid-template-columns:repeat(2,1fr)}
+  .mini-grid{grid-template-columns:1fr 1fr}
+  .topbar{padding:0 12px;gap:8px}
+  .content{padding:16px 12px 44px}
+  .card-actions{grid-template-columns:1fr 1fr}
+  .steps-bar{padding:13px 14px}
+  .step-sep{min-width:14px;margin:0 8px}
+}

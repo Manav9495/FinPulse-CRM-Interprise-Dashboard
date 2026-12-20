@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!-- MP-OWNER-MARKER:6e78a41e3bb9b320 :: Owner: Manav Tyagi (Manav Portfolio) · Domain: manavportfolio.in · Contact: contact@manavportfolio.in · Personal property, education and inspiration viewing only; reuse requires prior written permission. Do not remove this marker. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinPulse CRM — Enterprise Finance</title>
+<meta name="description" content="FinPulse CRM Enterprise Finance — portfolio operations across lending, credit cards, insurance and KYC compliance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common-css/common.css">
+<link rel="stylesheet" href="/css/common-css/responsive-global.css">
+<link rel="stylesheet" href="/css/all-css-files/dashboard.css">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="shortcut icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#6d28d9">
+</head>
+<body>
+<!-- Preloader: brand panel left (static), animation panel right only. Driven by /js/preloader.js -->
+<div id="preloader" role="status" aria-label="Loading FinPulse CRM">
+  <div class="pre-left">
+    <img class="pre-logo" src="/assets/logo.png" alt="FinPulse CRM — Enterprise Finance" width="213" height="50">
+    <p class="pre-tag">Enterprise finance, in real time.</p>
+    <p class="pre-credit">manavportfolio.in · contact@manavportfolio.in</p>
+  </div>
+  <div class="pre-right">
+    <p class="pre-status" id="pre-status">Syncing core banking rails</p>
+    <div class="pre-count"><span id="pre-count">0</span><span class="pre-pct">%</span></div>
+    <svg class="pre-ekg" viewBox="0 0 220 36" fill="none" aria-hidden="true"><polyline points="0,18 52,18 64,18 74,8 86,28 96,18 132,18 142,12 152,24 160,18 220,18"/></svg>
+    <div class="pre-bar" aria-hidden="true"><i id="pre-bar-fill"></i></div>
+    <p class="pre-sub">Secure session · FinPulse CRM</p>
+  </div>
+  <span class="visually-hidden">Loading FinPulse CRM…</span>
+</div>
+<noscript><style>#preloader{display:none!important}</style></noscript>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Primary">
+    <div class="brand">
+      <img class="brand-logo-img" src="/assets/logo.png" alt="FinPulse CRM — Enterprise Finance" width="213" height="50">
+    </div>
+    <nav class="side-nav" id="side-nav"></nav>
+    <div class="side-foot">
+      <div class="sync-card"><b><span class="dot"></span> Core Banking Sync</b>All card rails operational</div>
+      <div class="portfolio-card">
+        <div class="portfolio-label">Designed &amp; built by Manav Tyagi</div>
+        <a href="https://manavportfolio.in" target="_blank" rel="noopener">manavportfolio.in</a>
+        <a href="mailto:contact@manavportfolio.in">contact@manavportfolio.in</a>
+      </div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <div class="main-col">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="global-search rel-wrap">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg>
+        <input id="global-search" type="search" placeholder="Search customers, loan IDs, KYC cases..." aria-label="Global search" autocomplete="off">
+        <div class="menu" id="search-results" hidden style="left:0;right:auto;width:100%"></div>
+      </div>
+      <div class="top-actions">
+        <div class="rel-wrap">
+          <button class="icon-btn" id="notif-btn" aria-label="Notifications">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15L6 16Z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg>
+            <span class="ping"></span>
+          </button>
+          <div class="menu" id="notif-menu" hidden style="min-width:320px"></div>
+        </div>
+        <span class="v-div"></span>
+        <div class="rel-wrap">
+          <button class="user-chip" id="user-chip" aria-haspopup="menu"></button>
+          <div class="menu" id="role-menu" hidden role="menu"></div>
+        </div>
+        <button class="btn btn-sm btn-switch" id="switch-role-top" style="border-radius:99px;background:var(--violet-bg);border-color:var(--border-strong);color:var(--primary)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3.5 7.5 7 11M3.5 7.5H17M17 13l3.5 3.5L17 20M20.5 16.5H7"/></svg> Switch Role
+        </button>
+      </div>
+    </header>
+    <main class="content" id="main" tabindex="-1"></main>
+  </div>
+</div>
+<div class="toast-root" id="toast-root" aria-live="polite"></div>
+<script src="/js/preloader.js"></script>
+<script src="/js/data.js"></script>
+<script src="/js/common-ui.js"></script>
+<script src="/js/pages-catalog.js"></script>
+<script src="/js/pages-wizard.js"></script>
+<script src="/js/app.js"></script>
+<script>
+document.getElementById("switch-role-top").addEventListener("click",function(e){ e.stopPropagation(); var m=document.getElementById("role-menu"); m.hidden=!m.hidden; document.getElementById("notif-menu").hidden=true; });
+</script>
+</body>
+</html>
