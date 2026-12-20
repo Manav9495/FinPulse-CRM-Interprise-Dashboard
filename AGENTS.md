@@ -18,7 +18,7 @@ Rules source: **Manav-Design-Rull-Book** (`Projects/ManavPortfolio-Design-Rull-B
 | `js/preloader.js` | Split preloader — static brand panel left, counter/bar/EKG animation on the right panel only; right panel slides away on exit |
 | `js/pages-catalog.js` | Loans / Credit Cards / Insurance catalogues + application lists |
 | `js/pages-wizard.js` | Shared 4-step origination wizard engine (loan / card / insurance) |
-| `js/app.js` | Sidebar nav, topbar (search/roles/notifications), router, Dashboard, API Usage, KYC |
+| `js/app.js` | Sidebar nav, topbar (search/roles/notifications), router + auth guard, Dashboard, API Usage, KYC, Login (`#/login`, replaces shell), Settings (`#/settings`: profile/preferences/security/data, persisted in `finpulse-settings-v1`) |
 | `assets/credit-cards/` | Real card artwork, renamed per card; `assets/logo.png` = sidebar logo |
 
 Load order is fixed: `common.css` → `responsive-global.css` → `dashboard.css`; scripts in the order above. No build step, no framework — static vanilla HTML/CSS/JS served from the project root (never `file://`, paths are root-absolute).

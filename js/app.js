@@ -4,7 +4,40 @@
 "use strict";
 const {$,$$,icon,inr,statusPill,toast,openModal,closeModal,downloadCSV} = window.FP;
 const D = window.FINPULSE;
-const appEl=$("#app"), mainEl=$("#main");
+const appEl=$("#app"), mainEl=$("#main"), authEl=$("#auth-root");
+
+/* ---------- Settings + auth state (persisted, applied on load) ---------- */
+const ACCENTS={
+  purple:{label:"FinPulse Purple",p:"#6d28d9",p2:"#7c3aed",p3:"#8b5cf6"},
+  indigo:{label:"Indigo",p:"#4338ca",p2:"#4f46e5",p3:"#6366f1"},
+  blue:{label:"Royal Blue",p:"#1d4ed8",p2:"#2563eb",p3:"#3b82f6"},
+  fuchsia:{label:"Fuchsia",p:"#a21caf",p2:"#c026d3",p3:"#d946ef"}
+};
+const DEFAULT_SETTINGS={profile:{name:"Manav Tyagi",email:"contact@manavportfolio.in",phone:"+91 73031 57792",title:"VP, Portfolio Ops"},prefs:{accent:"purple",density:"comfortable",emailNotif:true,weeklyReport:false,securityAlerts:true,twofa:false}};
+let SETTINGS;
+try{ SETTINGS={...DEFAULT_SETTINGS,...JSON.parse(localStorage.getItem("finpulse-settings-v1")||"{}")}; SETTINGS.profile={...DEFAULT_SETTINGS.profile,...(SETTINGS.profile||{})}; SETTINGS.prefs={...DEFAULT_SETTINGS.prefs,...(SETTINGS.prefs||{})}; }
+catch(e){ SETTINGS=JSON.parse(JSON.stringify(DEFAULT_SETTINGS)); }
+function saveSettings(){ try{ localStorage.setItem("finpulse-settings-v1",JSON.stringify(SETTINGS)); }catch(e){} }
+function hexRgb(h){ const n=parseInt(h.slice(1),16); return `${(n>>16)&255},${(n>>8)&255},${n&255}`; }
+function applySettings(){
+  const a=ACCENTS[SETTINGS.prefs.accent]||ACCENTS.purple, r=document.documentElement.style;
+  r.setProperty("--primary",a.p); r.setProperty("--primary-2",a.p2); r.setProperty("--primary-3",a.p3);
+  r.setProperty("--primary-rgb",hexRgb(a.p)); r.setProperty("--accent",a.p); r.setProperty("--accent-rgb",hexRgb(a.p));
+  document.body.classList.toggle("compact",SETTINGS.prefs.density==="compact");
+}
+applySettings();
+function isAuthed(){ try{ return !!(localStorage.getItem("finpulse-auth")||sessionStorage.getItem("finpulse-auth")); }catch(e){ return false; } }
+function authInfo(){ try{ return JSON.parse(localStorage.getItem("finpulse-auth")||sessionStorage.getItem("finpulse-auth")||"null"); }catch(e){ return null; } }
+function doLogin(email,remember){
+  const payload=JSON.stringify({email,at:Date.now()});
+  try{ (remember?localStorage:sessionStorage).setItem("finpulse-auth",payload); }catch(e){}
+  SETTINGS.profile.email=email; saveSettings();
+}
+function doLogout(){
+  try{ localStorage.removeItem("finpulse-auth"); sessionStorage.removeItem("finpulse-auth"); }catch(e){}
+  location.hash="#/login";
+}
+window.__fpLogout=doLogout;
 
 /* Sidebar logo: real lockup image at /assets/logo.png (see index.html .brand) */
 
@@ -15,7 +48,8 @@ const NAV=[
   {label:"Credit Card Management",icon:"card",children:[["All Credit Card Types","#/cards/types"],["Credit Card Information and Applications","#/cards/applications"],["Apply for New Credit Card","#/cards/apply"]]},
   {label:"Insurance Management",icon:"shield",children:[["All Insurance Types","#/insurance/types"],["Insurance Applications","#/insurance/applications"],["Apply for New Insurance","#/insurance/apply"]]},
   {label:"API Usage",icon:"api",route:"api-usage",hash:"#/api-usage"},
-  {label:"KYC Management",icon:"kyc",route:"kyc",hash:"#/kyc"}
+  {label:"KYC Management",icon:"kyc",route:"kyc",hash:"#/kyc"},
+  {label:"Settings",icon:"gear",route:"settings",hash:"#/settings"}
 ];
 function renderNav(route){
   $("#side-nav").innerHTML=NAV.map(n=>{
@@ -39,11 +73,14 @@ $("#menu-btn").onclick=()=>{ sidebar.classList.toggle("open"); scrim.classList.t
 scrim.onclick=closeMobileNav;
 
 /* ---------- Topbar: user, role switch, notifications, global search ---------- */
-let currentUser=D.roles[0];
+let currentUser={name:SETTINGS.profile.name,role:SETTINGS.profile.title,initials:(SETTINGS.profile.name||"MT").split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase()};
 function renderUser(){
   $("#user-chip").innerHTML=`<span class="avatar">${currentUser.initials}</span><span class="u-meta"><span class="u-name">${currentUser.name}</span><br><span class="u-role">${currentUser.role}</span></span>${icon("chevD",15)}`;
-  $("#role-menu").innerHTML=`<div class="menu-head">Switch Role</div>`+D.roles.map((r,i)=>`<button data-role="${i}"><span class="avatar" style="width:28px;height:28px;font-size:10px">${r.initials}</span><span><b style="display:block;font-size:13px">${r.name}</b><span class="muted small">${r.role}</span></span>${r.name===currentUser.name?`<span style="margin-left:auto;color:var(--primary)">${icon("check",15,2.4)}</span>`:""}</button>`).join("");
-  $$("#role-menu [data-role]").forEach(b=>b.onclick=()=>{ currentUser=D.roles[+b.dataset.role]; renderUser(); $("#role-menu").hidden=true; toast("Role switched",`You are now acting as ${currentUser.name} — ${currentUser.role}.`,"success"); });
+  $("#role-menu").innerHTML=`<div class="menu-head">Switch Role</div>`+D.roles.map((r,i)=>`<button data-role="${i}"><span class="avatar" style="width:28px;height:28px;font-size:10px">${r.initials}</span><span><b style="display:block;font-size:13px">${r.name}</b><span class="muted small">${r.role}</span></span>${r.name===currentUser.name?`<span style="margin-left:auto;color:var(--primary)">${icon("check",15,2.4)}</span>`:""}</button>`).join("")
+    +`<div class="divider" style="margin:6px 4px"></div><button data-goto-settings>${icon("gear",16)} Settings</button><button data-logout style="color:var(--red)">${icon("x",16,2)} Log out</button>`;
+  $$("#role-menu [data-role]").forEach(b=>b.onclick=()=>{ currentUser={...D.roles[+b.dataset.role]}; SETTINGS.profile.name=currentUser.name; SETTINGS.profile.title=currentUser.role; saveSettings(); renderUser(); $("#role-menu").hidden=true; toast("Role switched",`You are now acting as ${currentUser.name} — ${currentUser.role}.`,"success"); });
+  const gs2=$("#role-menu [data-goto-settings]"); if(gs2) gs2.onclick=()=>{ $("#role-menu").hidden=true; location.hash="#/settings"; };
+  const lo=$("#role-menu [data-logout]"); if(lo) lo.onclick=()=>{ $("#role-menu").hidden=true; doLogout(); };
 }
 renderUser();
 $("#user-chip").onclick=e=>{ e.stopPropagation(); const m=$("#role-menu"); m.hidden=!m.hidden; $("#notif-menu").hidden=true; };
@@ -350,6 +387,186 @@ window.PAGES["kyc"]=function(root){
   renderList(); renderDetail();
 };
 
+/* ================= LOGIN ================= */
+window.PAGES["login"]=function(root){
+  root.innerHTML=`
+  <div class="login-shell">
+    <section class="login-brand">
+      <div class="login-wordmark">FinPulse CRM<span>Enterprise Finance</span></div>
+      <h2>Portfolio operations, in real time.</h2>
+      <p class="lb-sub">Lending, credit cards, insurance and KYC compliance — one secure workspace for your entire finance portfolio.</p>
+      <div class="login-stats">
+        <div class="mini-box"><div class="k">Active customers</div><div class="v">14,820</div></div>
+        <div class="mini-box"><div class="k">Approval rate</div><div class="v">74.2%</div></div>
+        <div class="mini-box"><div class="k">KYC verified</div><div class="v">94.2%</div></div>
+      </div>
+      <div class="login-foot">Designed &amp; built by Manav Tyagi · <a href="https://manavportfolio.in" target="_blank" rel="noopener">manavportfolio.in</a></div>
+    </section>
+    <section class="login-form-side">
+      <form class="login-card" id="login-form" novalidate>
+        <h1>Welcome back</h1>
+        <p class="desc">Sign in to your FinPulse CRM workspace.</p>
+        <div class="form-grid" style="grid-template-columns:1fr;gap:14px">
+          <div class="field"><label for="li-email">Email address <span class="req">*</span></label>
+            <input class="input" id="li-email" name="email" type="email" placeholder="you@enterprise.in" autocomplete="username" value="${SETTINGS.profile.email||""}"><div class="err-msg">Enter a valid email address.</div></div>
+          <div class="field"><label for="li-pass">Password <span class="req">*</span></label>
+            <div class="pw-wrap"><input class="input" id="li-pass" name="password" type="password" placeholder="Enter your password" autocomplete="current-password"><button type="button" class="pw-eye" id="li-eye" aria-label="Show password">${icon("eye",17)}</button></div>
+            <div class="err-msg">Password must be at least 6 characters.</div></div>
+        </div>
+        <div class="login-row">
+          <label class="checkline"><input type="checkbox" id="li-remember" checked> Remember me</label>
+          <a href="#" id="li-forgot">Forgot password?</a>
+        </div>
+        <button class="btn btn-primary btn-block" id="li-submit" type="submit" style="height:44px;font-size:14px">Sign in ${icon("arrow",16,2.2)}</button>
+        <div class="or-divider">or continue with</div>
+        <div class="sso-row">
+          <button type="button" class="btn" data-sso="Google">${icon("users",15)} Google</button>
+          <button type="button" class="btn" data-sso="Microsoft">${icon("grid",15)} Microsoft</button>
+        </div>
+        <div class="demo-box"><b>Demo build —</b> any valid email with a 6+ character password works.
+          Suggested: <code>contact@manavportfolio.in</code> / <code>finpulse123</code></div>
+        <p class="login-copy">Copyright (c) 2026 Manav Tyagi · manavportfolio.in<br>Protected workspace — activity is logged.</p>
+      </form>
+    </section>
+  </div>`;
+  const form=$("#login-form",root);
+  $("#li-eye",root).onclick=()=>{ const p=$("#li-pass",root); const show=p.type==="password"; p.type=show?"text":"password"; $("#li-eye",root).setAttribute("aria-label",show?"Hide password":"Show password"); p.focus(); };
+  $$("[data-sso]",root).forEach(b=>b.onclick=()=>toast("SSO not enabled","Single sign-on is disabled in this demo build. Use email + password."));
+  $("#li-forgot",root).onclick=e=>{
+    e.preventDefault();
+    const email=$("#li-email",root).value.trim();
+    const m=openModal(`<div class="modal-head"><div><h2>Reset password</h2><p class="muted small">We will send a sign-in reset link (demo only — nothing is actually sent).</p></div><button class="icon-btn" data-close aria-label="Close">${icon("x")}</button></div>
+    <div class="modal-body"><div class="field"><label>Email address</label><input class="input" id="fp-email" type="email" value="${email.replace(/"/g,'&quot;')}"></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px"><button class="btn" data-close>Cancel</button><button class="btn btn-primary" id="fp-send">Send reset link</button></div></div>`,{label:"Reset password"});
+    m.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeModal);
+    m.querySelector("#fp-send").onclick=()=>{ const v=m.querySelector("#fp-email").value.trim(); if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ toast("Invalid email","Enter a valid email to receive the reset link.","error"); return; } closeModal(); toast("Reset link sent",`Demo reset link prepared for ${v}.`,"success"); };
+  };
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const email=$("#li-email",root).value.trim(), pass=$("#li-pass",root).value;
+    let ok=true;
+    const mark=(id,good)=>{ const inp=$(id,root), f=inp.closest(".field"); f.classList.toggle("invalid",!good); inp.classList.toggle("err",!good); if(!good) ok=false; };
+    mark("#li-email",/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+    mark("#li-pass",pass.length>=6);
+    if(!ok){ toast("Check the highlighted fields","Email and a 6+ character password are required.","error"); return; }
+    const btn=$("#li-submit",root); btn.disabled=true; btn.innerHTML=`${icon("refresh",16)} Signing in…`;
+    setTimeout(()=>{
+      doLogin(email,$("#li-remember",root).checked);
+      currentUser={name:SETTINGS.profile.name,role:SETTINGS.profile.title,initials:(SETTINGS.profile.name||"MT").split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase()};
+      renderUser();
+      toast("Welcome back",`Signed in as ${email}.`,"success");
+      location.hash="#/dashboard";
+    },700);
+  };
+  const first=$("#li-email",root); if(first) first.focus();
+};
+
+/* ================= SETTINGS ================= */
+window.PAGES["settings"]=function(root){
+  const SECTIONS=[["profile","Profile","user"],["preferences","Preferences","sliders"],["security","Security","shield"],["data","Data & Workspace","layers"]];
+  let sec="profile";
+  const ua=navigator.userAgent;
+  const sessionInfo=(()=>{ const a=authInfo(); const when=a?new Date(a.at).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):"—"; const dev=/Mobile|Android|iPhone/.test(ua)?"Mobile browser":/Chrome/.test(ua)?"Chrome (desktop)":/Safari/.test(ua)?"Safari":"Browser"; return {when,dev,email:a?a.email:"—"}; })();
+  root.innerHTML=`
+  <div class="page-head"><div><h1>Settings</h1><p class="desc">Manage your profile, workspace preferences, security and data.</p></div></div>
+  <div class="settings-grid">
+    <nav class="card card-pad settings-nav" aria-label="Settings sections">
+      ${SECTIONS.map(s=>`<button data-sec="${s[0]}" class="${s[0]===sec?"active":""}" aria-current="${s[0]===sec}">${icon(s[2],17)} ${s[1]}</button>`).join("")}
+    </nav>
+    <div id="settings-body"></div>
+  </div>`;
+  function initials(n){ return (n||"MT").split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase(); }
+  function fieldHtml(id,label,val,type="text"){ return `<div class="field"><label for="s-${id}">${label}</label><input class="input" id="s-${id}" type="${type}" value="${String(val).replace(/"/g,'&quot;')}"></div>`; }
+  function renderSec(){
+    $$("[data-sec]",root).forEach(b=>b.classList.toggle("active",b.dataset.sec===sec));
+    const body=$("#settings-body",root), P=SETTINGS.profile, PR=SETTINGS.prefs;
+    if(sec==="profile"){
+      body.innerHTML=`<section class="card"><div class="card-head"><h2>Profile</h2><span class="pill">Saved to this device</span></div>
+      <div class="card-pad"><div style="display:flex;gap:16px;align-items:center;margin-bottom:18px;flex-wrap:wrap">
+        <span class="avatar" id="s-avatar" style="width:64px;height:64px;font-size:21px">${initials(P.name)}</span>
+        <div><div style="font-size:17px;font-weight:800" id="s-pname">${P.name}</div><div class="muted small">${P.title} · ${P.email}</div></div></div>
+      <form id="set-profile"><div class="form-grid">
+        ${fieldHtml("name","Full name",P.name)}
+        ${fieldHtml("email","Email address",P.email,"email")}
+        ${fieldHtml("phone","Phone",P.phone,"tel")}
+        <div class="field"><label for="s-title">Job title</label><select class="input" id="s-title">${["VP, Portfolio Ops","Loan Officer","KYC Analyst","Administrator","Relationship Manager"].map(t=>`<option ${t===P.title?"selected":""}>${t}</option>`).join("")}</select></div>
+      </div><div style="display:flex;justify-content:flex-end;margin-top:18px"><button class="btn btn-primary" type="submit">${icon("check",15,2.2)} Save profile</button></div></form></div></section>`;
+      $("#s-name",body).addEventListener("input",e=>{ $("#s-avatar",body).textContent=initials(e.target.value)||"MT"; $("#s-pname",body).textContent=e.target.value||P.name; });
+      $("#set-profile",body).onsubmit=e=>{
+        e.preventDefault();
+        const name=$("#s-name",body).value.trim(), email=$("#s-email",body).value.trim();
+        let ok=true;
+        [["#s-name",name.length>=3],["#s-email",/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)]].forEach(([sel,good])=>{ const inp=$(sel,body); inp.classList.toggle("err",!good); if(!good) ok=false; });
+        if(!ok){ toast("Invalid profile","Enter a full name and a valid email.","error"); return; }
+        Object.assign(SETTINGS.profile,{name,email,phone:$("#s-phone",body).value.trim(),title:$("#s-title",body).value});
+        saveSettings();
+        currentUser={name:SETTINGS.profile.name,role:SETTINGS.profile.title,initials:initials(name)};
+        renderUser(); renderSec();
+        toast("Profile saved","Your profile and topbar identity were updated.","success");
+      };
+    } else if(sec==="preferences"){
+      body.innerHTML=`<section class="card"><div class="card-head"><h2>Preferences</h2><span class="pill">Applies instantly</span></div><div class="card-pad">
+        <div class="pref-row"><div><div class="p-title">Accent colour</div><div class="p-desc">Workspace brand colour — updates buttons, links and highlights everywhere.</div></div>
+          <div class="swatch-row" role="radiogroup" aria-label="Accent colour">${Object.entries(ACCENTS).map(([k,a])=>`<button type="button" class="swatch${PR.accent===k?" selected":""}" data-accent="${k}" role="radio" aria-checked="${PR.accent===k}" title="${a.label}" aria-label="${a.label}" style="background:linear-gradient(135deg,${a.p},${a.p2})"><span class="sw-check">${icon("check",18,2.4)}</span></button>`).join("")}</div></div>
+        <div class="pref-row"><div><div class="p-title">Interface density</div><div class="p-desc">Comfortable spacing, or compact for denser data views.</div></div>
+          <div class="seg" role="tablist" aria-label="Density"><button data-density="comfortable" class="${PR.density==="comfortable"?"active":""}">Comfortable</button><button data-density="compact" class="${PR.density==="compact"?"active":""}">Compact</button></div></div>
+        ${[["emailNotif","Email notifications","Application status changes and weekly digests by email."],["weeklyReport","Weekly portfolio report","A Monday-morning summary of portfolio & operations."],["securityAlerts","Security alerts","Sign-in and budget-threshold alerts (API spend ≥ 80%)."]].map(r=>`
+        <div class="pref-row"><div><div class="p-title">${r[1]}</div><div class="p-desc">${r[2]}</div></div>
+          <label class="switch"><input type="checkbox" data-pref="${r[0]}" ${PR[r[0]]?"checked":""} aria-label="${r[1]}"><span class="track"></span></label></div>`).join("")}
+      </div></section>`;
+      $$("[data-accent]",body).forEach(b=>b.onclick=()=>{ SETTINGS.prefs.accent=b.dataset.accent; saveSettings(); applySettings(); renderSec(); toast("Accent updated",`${ACCENTS[b.dataset.accent].label} applied across the workspace.`,"success"); });
+      $$("[data-density]",body).forEach(b=>b.onclick=()=>{ SETTINGS.prefs.density=b.dataset.density; saveSettings(); applySettings(); renderSec(); toast("Density updated",`${b.dataset.density==="compact"?"Compact":"Comfortable"} interface applied.`,"success"); });
+      $$("[data-pref]",body).forEach(t=>t.onchange=()=>{ SETTINGS.prefs[t.dataset.pref]=t.checked; saveSettings(); toast("Preference saved",`${t.checked?"Enabled":"Disabled"} — saved to this device.`,"success"); });
+    } else if(sec==="security"){
+      body.innerHTML=`<section class="card" style="margin-bottom:18px"><div class="card-head"><h2>Change password</h2><span class="pill grey">Demo — stored locally only</span></div>
+      <div class="card-pad"><form id="set-pass"><div class="form-grid">
+        <div class="field"><label>Current password</label><input class="input" id="pw-cur" type="password" placeholder="Current password"><div class="err-msg">Enter your current password.</div></div>
+        <div class="field"><label>New password</label><input class="input" id="pw-new" type="password" placeholder="At least 8 characters"><div class="err-msg">Use at least 8 characters.</div></div>
+        <div class="field full"><label>Confirm new password</label><input class="input" id="pw-conf" type="password" placeholder="Repeat new password"><div class="err-msg">Passwords do not match.</div></div>
+      </div><div style="display:flex;justify-content:flex-end;margin-top:16px"><button class="btn btn-primary" type="submit">${icon("lock",15)} Update password</button></div></form></div></section>
+      <section class="card" style="margin-bottom:18px"><div class="card-head"><h2>Two-factor authentication</h2></div><div class="card-pad">
+        <div class="pref-row" style="border:0;padding-top:0"><div><div class="p-title">Authenticator app (TOTP)</div><div class="p-desc">Require a one-time code at sign-in. Demo toggle — no service is contacted.</div></div>
+        <label class="switch"><input type="checkbox" id="set-2fa" ${PR.twofa?"checked":""} aria-label="Two-factor authentication"><span class="track"></span></label></div></div></section>
+      <section class="card"><div class="card-head"><h2>Active session</h2><button class="btn btn-sm btn-danger-soft" id="set-logout">${icon("x",14,2.2)} Log out</button></div><div class="card-pad">
+        ${kv([["Signed in as",sessionInfo.email],["Signed in at",sessionInfo.when],["Device",sessionInfo.dev],["Session storage",localStorage.getItem("finpulse-auth")?"Persistent (remembered)":"This tab only"]])}
+      </div></section>`;
+      function kv(rows){ return rows.map(([k,v])=>`<div class="kv"><span class="k">${k}</span><span class="v">${v}</span></div>`).join(""); }
+      $("#set-2fa",body).onchange=e=>{ SETTINGS.prefs.twofa=e.target.checked; saveSettings(); toast(e.target.checked?"2FA enabled (demo)":"2FA turned off","Security preference saved.","success"); };
+      $("#set-logout",body).onclick=()=>FP.confirmModal({title:"Log out of FinPulse CRM?",desc:"You will return to the sign-in page. Local settings stay on this device.",confirmLabel:"Log out",onConfirm:()=>{ doLogout(); toast("Logged out","See you soon."); }});
+      $("#set-pass",body).onsubmit=e=>{
+        e.preventDefault();
+        const cur=$("#pw-cur",body).value, nw=$("#pw-new",body).value, cf=$("#pw-conf",body).value;
+        const mark=(id,good,msg)=>{ const inp=$(id,body), f=inp.closest(".field"); f.classList.toggle("invalid",!good); inp.classList.toggle("err",!good); const em=f.querySelector(".err-msg"); if(em) em.textContent=msg; return good; };
+        let ok=mark("#pw-cur",cur.length>0,"Enter your current password.");
+        ok=mark("#pw-new",nw.length>=8,"Use at least 8 characters.")&&ok;
+        ok=mark("#pw-conf",cf===nw&&cf.length>0,"Passwords do not match.")&&ok;
+        if(!ok) return;
+        e.target.reset();
+        toast("Password updated","Demo only — nothing was sent to a server.","success");
+      };
+    } else {
+      body.innerHTML=`<section class="card" style="margin-bottom:18px"><div class="card-head"><h2>Your data</h2></div><div class="card-pad">
+        <p class="muted small" style="margin-bottom:14px">Download everything this demo stores about you on this device: settings, profile and applications you created.</p>
+        <button class="btn btn-primary" id="set-export">${icon("download",15)} Export my data (JSON)</button></div></section>
+      <section class="card" style="border-color:#f5c6c6"><div class="card-head"><h2>Danger zone</h2><span class="pill red">Irreversible</span></div><div class="card-pad">
+        <p class="muted small" style="margin-bottom:14px">Reset the workspace: deletes locally stored settings and every application you created in the wizards, then reloads with defaults.</p>
+        <button class="btn btn-danger-soft" id="set-reset">${icon("alert",15)} Reset workspace</button></div></section>`;
+      $("#set-export",body).onclick=()=>{
+        const payload={exportedAt:new Date().toISOString(),settings:SETTINGS,applications:{loans:D.loanApplications.filter(a=>a._new),cards:D.cardApplications.filter(a=>a._new),insurance:D.insuranceApplications.filter(a=>a._new)}};
+        const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"})); a.download="finpulse-my-data.json"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),800);
+        toast("Data exported","finpulse-my-data.json downloaded.","success");
+      };
+      $("#set-reset",body).onclick=()=>FP.confirmModal({title:"Reset workspace?",desc:"Settings and wizard-created applications on this device will be deleted. This cannot be undone.",confirmLabel:"Reset everything",danger:true,onConfirm:()=>{
+        try{ localStorage.removeItem("finpulse-settings-v1"); localStorage.removeItem("finpulse-apps"); }catch(e){}
+        toast("Workspace reset","Reloading with defaults…");
+        setTimeout(()=>location.reload(),650);
+      }});
+    }
+  }
+  $$("[data-sec]",root).forEach(b=>b.onclick=()=>{ sec=b.dataset.sec; renderSec(); });
+  renderSec();
+};
+
 /* ================= Router ================= */
 const ROUTES={"dashboard":window.PAGES.dashboard,"loans/types":null,"loans/live":null,"loans/apply":null,"cards/types":null,"cards/applications":null,"cards/apply":null,"insurance/types":null,"insurance/applications":null,"insurance/apply":null,"api-usage":window.PAGES["api-usage"],"kyc":window.PAGES.kyc};
 let currentCleanup=null;
@@ -358,13 +575,26 @@ function render(){
   if(!window.PAGES[route]) route="dashboard";
   if(currentCleanup){ try{currentCleanup();}catch(e){} currentCleanup=null; }
   closeMobileNav(); $$(".menu").forEach(m=>m.hidden=true);
+  /* Auth guard: login replaces the shell; everything else requires sign-in */
+  if(route==="login"){
+    document.body.classList.add("auth-mode");
+    authEl.hidden=false; mainEl.innerHTML="";
+    window.PAGES.login(authEl);
+    FP.initMicro(authEl);
+    document.title="Sign in — FinPulse CRM";
+    window.scrollTo({top:0});
+    return;
+  }
+  if(!isAuthed()){ location.hash="#/login"; return; }
+  document.body.classList.remove("auth-mode");
+  authEl.hidden=true; authEl.innerHTML="";
   renderNav(route);
   mainEl.innerHTML="";
   const fn=window.PAGES[route];
   fn(mainEl);
   FP.initMicro(mainEl);
   currentCleanup=mainEl.__cleanup||null;
-  document.title="FinPulse CRM — "+route.replace(/^\w/,c=>c.toUpperCase()).replace(/-/g," ").replace(/types$/,"Types");
+  document.title="FinPulse CRM — "+route.replace(/^\w/,c=>c.toUpperCase()).replace(/-/g," ").replace(/types$/,"Types").replace(/^Settings$/,"Settings");
   window.scrollTo({top:0});
 }
 window.addEventListener("hashchange",render);
