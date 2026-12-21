@@ -1,6 +1,11 @@
 ---
 name: Loading Animations
 description: Design and build loaders worth waiting for: CSS 3D card-deck fans, ring carousels, deal-and-flip sequences and loader-to-hero handoffs. Use when a page needs a branded loading state, when a spinner feels cheap, or when building a hero that unfolds out of a preloader with plain CSS 3D and React.
+author: Manav Tyagi
+maintainer: ManavPortfolio.in
+license: CC BY-NC 4.0
+website: https://manavportfolio.in
+contact: contact@manavportfolio.in
 ---
 
 # Loading Animations

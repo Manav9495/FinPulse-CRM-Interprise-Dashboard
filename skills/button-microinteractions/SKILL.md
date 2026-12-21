@@ -1,6 +1,11 @@
 ---
 name: Button Microinteractions
 description: Design and build button hover and press states with personality: liquid arrow, bouncy label, fast-forward fill, side swap, arrow shift, pixel dissolve, arrow reveal, viewfinder, dock, rollover and liquid glass. Use when buttons feel flat, when polishing a hero CTA, or when a component library needs premium hover states that stay accessible and 60fps.
+author: Manav Tyagi
+maintainer: ManavPortfolio.in
+license: CC BY-NC 4.0
+website: https://manavportfolio.in
+contact: contact@manavportfolio.in
 ---
 
 # Button Microinteractions

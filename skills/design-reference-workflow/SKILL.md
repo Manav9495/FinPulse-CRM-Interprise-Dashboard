@@ -1,6 +1,11 @@
 ---
 name: Design Reference Workflow
 description: Gather references before designing, then remix specific details into something original. Covers the Details MCP workflow (connect, explore 4,000+ animations, remix, direct the AI), a curated index of reference creators and resource sites, and the rules for borrowing without copying. Use at the start of any UI or motion design task, or when a design feels uninspired and needs grounded direction.
+author: Manav Tyagi
+maintainer: ManavPortfolio.in
+license: CC BY-NC 4.0
+website: https://manavportfolio.in
+contact: contact@manavportfolio.in
 ---
 
 # Design Reference Workflow

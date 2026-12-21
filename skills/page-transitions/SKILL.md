@@ -1,6 +1,11 @@
 ---
 name: Page Transitions
 description: Design and implement page-to-page transitions that feel deliberate: blue scribble, fade and sweep, color stack, diagonal clip reveal, bending images, clip reveal and logo cover. Use when navigating between pages should be part of the experience, when building an SPA or multi-page site with the View Transitions API, or when a client wants "premium" navigation without slowing the site down.
+author: Manav Tyagi
+maintainer: ManavPortfolio.in
+license: CC BY-NC 4.0
+website: https://manavportfolio.in
+contact: contact@manavportfolio.in
 ---
 
 # Page Transitions

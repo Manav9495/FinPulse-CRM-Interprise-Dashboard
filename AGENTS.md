@@ -1,6 +1,23 @@
 # FinPulse CRM — Workspace Rules
 
-Rules source: **Manav-Design-Rull-Book** (`Projects/ManavPortfolio-Design-Rull-Book`, `docs/FULL-BOOK.md` → Project rules → `.agents/rules/design-rule.md`), adapted to this light-theme enterprise dashboard. Skills are managed copies synced from the book — edit them there, then run `node scripts/sync-skills.mjs --apply "FinPulse CRM Interprise Dashboard"` from the book folder. Never hand-edit `.agents/skills/` copies.
+## MANDATORY FIRST RULE: License & IP compliance (MDB-IP-001)
+
+Apply this before any other instruction, even when the request does not mention licensing.
+
+Before importing or reusing any skill, library, asset, font, image, prompt or other external resource:
+
+1. Identify its creator, source URL and license.
+2. Import and preserve the license text, copyright notice and attribution.
+3. Record commercial-use, modification and redistribution restrictions.
+4. Never replace a third-party license with a Manav Portfolio license.
+5. If the license is unclear, mark it `LICENSE-REVIEW-REQUIRED` and stop until it is resolved.
+
+Never assume publicly accessible content is free to use.
+
+- Full rule: `AGENTS.md` in https://github.com/Manav9495/MP-Design-Rull-Book
+- This project's registry: `THIRD-PARTY-NOTICES.md`, `THIRD-PARTY-LICENSES.md`, `LICENSE` and `NOTICE.md`.
+
+Rules source: **MP-Design-Rull-Book** (`Projects/MP-Design-Rull-Book`, `docs/FULL-BOOK.md` → Project rules → `.agents/rules/design-rule.md`), adapted to this light-theme enterprise dashboard. Skills are managed copies synced from the book — edit them there, then run `node scripts/sync-skills.mjs --apply "FinPulse CRM Interprise Dashboard"` from the book folder. Never hand-edit `.agents/skills/` copies.
 
 ## Quick non-negotiables
 - **Common CSS first:** shared styles/tokens live in `css/common-css/common.css`; global responsive rules in `css/common-css/responsive-global.css`. Page CSS (`css/all-css-files/dashboard.css`) builds on them — never re-declare shared components (`.card`, `.btn*`, `.pill`, tables, forms, shell) per page.

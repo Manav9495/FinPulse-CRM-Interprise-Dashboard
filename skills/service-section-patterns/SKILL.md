@@ -1,6 +1,11 @@
 ---
 name: Service Section Patterns
 description: Design service and offering sections that avoid the generic three-cards-with-icons layout: unfolding rows, diagonal entrances, horizontal expansion, stacking rows, vertical expansion with parallax, hover image reveals, cursor-follow images, notepad cards, shuffle stacks, playing cards and folding rows. Use when building a "what we do" section, an agency services list, or any list of offerings that should feel crafted instead of templated.
+author: Manav Tyagi
+maintainer: ManavPortfolio.in
+license: CC BY-NC 4.0
+website: https://manavportfolio.in
+contact: contact@manavportfolio.in
 ---
 
 # Service Section Patterns

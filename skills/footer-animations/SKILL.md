@@ -1,6 +1,11 @@
 ---
 name: Footer Animations
 description: Design and build footers that reward scrolling instead of just ending the page: frosted-glass slide-over, background reveal, stretching letters, parallax reveal, blurred logo, staircase and hover-image letters. Use when a footer feels static, when a site needs a memorable closing section, or when implementing sticky/scroll-revealed footers that stay readable, accessible and performant.
+author: Manav Tyagi
+maintainer: ManavPortfolio.in
+license: CC BY-NC 4.0
+website: https://manavportfolio.in
+contact: contact@manavportfolio.in
 ---
 
 # Footer Animations

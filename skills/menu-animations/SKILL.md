@@ -1,6 +1,11 @@
 ---
 name: Menu Animations
 description: Build memorable full-screen menus and navigation animations: circle reveal, pill expand, morphing nav, layered drawers, push drawers, diagonal full-screen menus, page drop and push-down patterns. Use when a site's menu is a plain burger list, when implementing a full-screen overlay menu, or when the navigation itself should feel like part of the design.
+author: Manav Tyagi
+maintainer: ManavPortfolio.in
+license: CC BY-NC 4.0
+website: https://manavportfolio.in
+contact: contact@manavportfolio.in
 ---
 
 # Menu Animations

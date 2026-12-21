@@ -1,6 +1,11 @@
 ---
 name: Agent Design Toolkit
 description: Pick the right design tooling for an agent-driven build: Claude design plugins, component libraries, MCP design systems, 3D and animation libraries, and where to find UI references. Use when setting up a project's design stack, when choosing between a component library and hand-built UI, or when installing tools that an AI agent will use to design.
+author: Manav Tyagi
+maintainer: ManavPortfolio.in
+license: CC BY-NC 4.0
+website: https://manavportfolio.in
+contact: contact@manavportfolio.in
 ---
 
 # Agent Design Toolkit

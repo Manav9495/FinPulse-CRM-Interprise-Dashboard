@@ -1,6 +1,11 @@
 ---
 name: Motion Effects
 description: Name, choose and implement web motion effects: zoom-through, pop-in, liquid transition, count-up, particles, mask transition, kinetic typography, shape morph, parallax, glitch, burst, shape transition, typewriter, motion trail, flip, liquid motion, line draw, overshoot, light sweep and impact shake. Use when adding animation to a page, when a brief says "make it feel premium", or when deciding whether an effect should be CSS, canvas or WebGL.
+author: Manav Tyagi
+maintainer: ManavPortfolio.in
+license: CC BY-NC 4.0
+website: https://manavportfolio.in
+contact: contact@manavportfolio.in
 ---
 
 # Motion Effects

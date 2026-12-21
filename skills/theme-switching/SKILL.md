@@ -1,6 +1,11 @@
 ---
 name: Theme Switching
 description: Build a dark/light theme toggle that is a joy to use: token-based themes, no-flash first paint, system preference, persisted choice, and an animated circular reveal with the View Transitions API. Use when adding a theme switch, when a toggle causes a white flash, or when the theme change itself should be a designed moment.
+author: Manav Tyagi
+maintainer: ManavPortfolio.in
+license: CC BY-NC 4.0
+website: https://manavportfolio.in
+contact: contact@manavportfolio.in
 ---
 
 # Theme Switching

@@ -1,6 +1,11 @@
 ---
 name: Premium Web Effects
 description: Build the ten effects that make a site feel expensive - exploded product view, before/after hero, liquid distortion, particle portrait, dither explosion, magnetic type, spotlight reveal, gravity headline, infinite zoom and split-flap headline - plus scroll-driven shader effects. Use when a landing page needs a signature interaction, when choosing between CSS, canvas and WebGL, or when a "wow" effect must stay fast and accessible.
+author: Manav Tyagi
+maintainer: ManavPortfolio.in
+license: CC BY-NC 4.0
+website: https://manavportfolio.in
+contact: contact@manavportfolio.in
 ---
 
 # Premium Web Effects

@@ -1,6 +1,11 @@
 ---
 name: Hero Section Patterns
 description: Design hero sections that don't read as AI-generated: editorial headline, kinetic wordmark, product in motion, interactive scene, split reveal, oversized type with media, and scroll-cued hero. Use when building a landing page hero, when a generated layout feels generic, or when choosing imagery, type scale and motion for the first screen.
+author: Manav Tyagi
+maintainer: ManavPortfolio.in
+license: CC BY-NC 4.0
+website: https://manavportfolio.in
+contact: contact@manavportfolio.in
 ---
 
 # Hero Section Patterns

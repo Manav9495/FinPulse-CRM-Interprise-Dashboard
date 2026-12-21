@@ -2,7 +2,7 @@
 
 ## Design assets
 
-Icons, illustrations, graphics, imagery and other visual assets:
+Icons, illustrations, graphics and other visual assets created by Manav Tyagi:
 
 Copyright (c) 2026 Manav Tyagi · manavportfolio.in · contact@manavportfolio.in
 
@@ -11,6 +11,10 @@ https://creativecommons.org/licenses/by-nc-nd/4.0/
 
 Credit: "Design by Manav Tyagi (manavportfolio.in)".
 No commercial use, no derivatives without written permission.
+
+Third-party card artwork in assets/credit-cards/ is listed in
+THIRD-PARTY-NOTICES.md, is marked LICENSE-REVIEW-REQUIRED and is not covered
+by this notice.
 
 This covers the FinPulse CRM logo (`assets/logo.png`), the credit-card artwork
 (`assets/credit-cards/*.png`) and all screen design, copy and layout in this
@@ -31,6 +35,6 @@ FinPulse design, not an endorsement.
   Vanilla re-implementations for use inside this app only; the React Bits
   components themselves are not redistributed here.
 - Bundled agent skills under `skills/` and `.agents/skills/` are managed copies
-  synced from the Manav-Design-Rull-Book; each skill keeps its own upstream
+  synced from the MP-Design-Rull-Book; each skill keeps its own upstream
   license (see `skills-lock.json` and each skill's folder). Never remove a
   third-party notice bundled with a skill.

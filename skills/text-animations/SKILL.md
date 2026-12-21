@@ -1,6 +1,11 @@
 ---
 name: Text Animations
 description: Build 18 text effects that make headlines move: split flap, typewriter, scramble decode, mask rise, gradient flow, word stagger, variable weight, marker highlight, count-up, rotating word, scroll reveal, outline-to-fill, RGB glitch, text on a path, squiggle underline, 3D extrude, text mask and strike-and-replace. Use when a headline needs motion, when building a hero or section title, or when deciding which text effect fits a brand.
+author: Manav Tyagi
+maintainer: ManavPortfolio.in
+license: CC BY-NC 4.0
+website: https://manavportfolio.in
+contact: contact@manavportfolio.in
 ---
 
 # Text Animations
